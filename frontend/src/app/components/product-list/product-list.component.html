@@ -1,0 +1,10 @@
+<h1>Unsere Produkte</h1>
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <p>Preis: {{ product.price }} €</p>
+  <p>Lagerbestand: {{ product.stock }}</p>
+  <button (click)="addToCart(product)">In den Warenkorb</button>
+  <hr>
+</div>
+<h2>Warenkorb: {{ cartTotal | currency:'EUR' }}</h2>
+<button routerLink="/checkout" [disabled]="cartTotal === 0">Zur Kasse</button>

@@ -1,0 +1,15 @@
+<h2>Checkout</h2>
+<div>
+  <label>Lieferadresse:</label>
+  <input type="text" [(ngModel)]="shippingAddress" />
+</div>
+<div>
+  <label>Rabattcode (optional):</label>
+  <input type="text" [(ngModel)]="discountCode" />
+</div>
+<button (click)="submitOrder()">Bestellung aufgeben</button>
+
+<div *ngIf="paymentMessage">{{ paymentMessage }}</div>
+<div *ngIf="orderId">
+  <button (click)="simulatePayment()">💰 Jetzt bezahlen (Demo)</button>
+</div>

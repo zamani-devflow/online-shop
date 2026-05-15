@@ -1,0 +1,14 @@
+<div class="login-container">
+  <h2>Anmelden</h2>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div>
+    <label>E-Mail:</label>
+    <input type="email" [(ngModel)]="email" />
+  </div>
+  <div>
+    <label>Passwort:</label>
+    <input type="password" [(ngModel)]="password" />
+  </div>
+  <button (click)="login()">Anmelden</button>
+  <button (click)="register()">Registrieren</button>
+</div>
