@@ -1,71 +1,36 @@
-:host {
-  display: block;
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-h1 {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 2rem;
-}
-
-.product-item {
-  background: #f9f9f9;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.product-item h3 {
-  margin: 0 0 0.5rem;
-  color: #2980b9;
-}
-
-.product-item p {
-  margin: 0.3rem 0;
-  color: #555;
-}
-
-button {
-  background-color: #27ae60;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+/* Kategorie-Hover */
+.bg-light-hover {
+  transition: background 0.2s, transform 0.2s;
   cursor: pointer;
-  font-weight: bold;
-  transition: background 0.2s;
+}
+.bg-light-hover:hover {
+  background: #f0f8ff !important;
+  transform: translateY(-3px);
 }
 
-button:hover {
-  background-color: #2ecc71;
+/* Produktkarten-Hover */
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
 }
 
-hr {
-  margin: 1rem 0;
-  border: 0;
-  border-top: 1px solid #ddd;
+/* Trust-Badges Icons */
+.bi-shield-check, .bi-truck, .bi-arrow-repeat, .bi-credit-card {
+  color: #198754;
 }
 
-h2 {
-  text-align: right;
-  color: #2c3e50;
-  margin-top: 2rem;
-}
-
-.checkout-btn {
-  display: block;
-  width: 200px;
-  margin: 1rem 0 0 auto;
-  text-align: center;
-  background-color: #2980b9;
-}
-
-.checkout-btn:disabled {
-  background-color: #bdc3c7;
-  cursor: not-allowed;
+/* Responsive für Slider-Bilder */
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 250px !important;
+  }
+  .carousel-caption h5 {
+    font-size: 1rem;
+  }
+  .carousel-caption p {
+    font-size: 0.8rem;
+  }
 }
