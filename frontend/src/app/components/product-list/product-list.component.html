@@ -1,10 +1,32 @@
-<h1>Unsere Produkte</h1>
-<div *ngFor="let product of products">
-  <h3>{{ product.name }}</h3>
-  <p>Preis: {{ product.price }} €</p>
-  <p>Lagerbestand: {{ product.stock }}</p>
-  <button (click)="addToCart(product)">In den Warenkorb</button>
-  <hr>
+<!-- Hero-Bereich -->
+<div class="bg-light p-5 rounded mb-4 text-center">
+  <h1>Willkommen bei Mein Shop</h1>
+  <p class="lead">Entdecke unsere neuesten Produkte zu tollen Preisen.</p>
+  <hr class="my-4">
+  <p>Kostenloser Versand ab 50€ – 30 Tage Rückgaberecht.</p>
 </div>
-<h2>Warenkorb: {{ cartTotal | currency:'EUR' }}</h2>
-<button routerLink="/checkout" [disabled]="cartTotal === 0">Zur Kasse</button>
+
+<!-- Suchfeld -->
+<div class="mb-4">
+  <input type="text" class="form-control" placeholder="Produkt suchen..." [(ngModel)]="filterText">
+</div>
+
+<!-- Produktkarten -->
+<div class="row">
+  <div class="col-md-4 col-sm-6 mb-4" *ngFor="let product of filteredProducts">
+    <div class="card h-100 shadow-sm">
+      <img src="https://via.placeholder.com/300x200?text={{ product.name }}" class="card-img-top" alt="{{ product.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">{{ product.price | currency:'EUR' }}</p>
+        <p class="text-muted">Lager: {{ product.stock }}</p>
+        <button class="btn btn-primary w-100" (click)="addToCart(product)">In den Warenkorb</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Button zum Warenkorb -->
+<div class="text-end mt-4">
+  <button class="btn btn-outline-primary" routerLink="/cart">Warenkorb anzeigen</button>
+</div>

@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h2>Meine Bestellungen</h2>
+  <div *ngIf="loading" class="text-center">Lade Bestellungen...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+  <div *ngIf="!loading && orders.length === 0" class="alert alert-info">Sie haben noch keine Bestellungen aufgegeben.</div>
+  <div class="table-responsive" *ngIf="orders.length > 0">
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Bestell-Nr.</th><th>Datum</th><th>Gesamtbetrag</th><th>Status</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.id }}</td>
+          <td>{{ order.orderDate | date:'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ order.finalAmount | currency:'EUR' }}</td>
+          <td><span class="badge" [ngClass]="{'bg-success': order.status === 'PAID', 'bg-warning': order.status === 'PENDING'}">{{ order.status }}</span></td>
+          <td><button class="btn btn-sm btn-outline-primary" (click)="showDetails(order)">Details</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

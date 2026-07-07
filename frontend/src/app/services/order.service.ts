@@ -20,6 +20,7 @@ export interface Order {
   finalAmount: number;
   status: string;
   shippingAddress: string;
+  orderDate?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -35,4 +36,31 @@ export class OrderService {
   simulatePayment(orderId: number): Observable<Order> {
     return this.http.post<Order>(`${this.apiUrl}/${orderId}/simulate-payment`, {});
   }
+
+  getUserOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>(this.apiUrl);
+  }
+
+  // Neue Methode für Bestelldetails
+  getOrderDetails(orderId: number): Observable<OrderDetails> {
+    return this.http.get<OrderDetails>(`${this.apiUrl}/${orderId}`);
+  }
+}
+
+// Neue Interfaces (außerhalb der Klasse)
+export interface OrderDetails {
+  id: number;
+  orderDate: string;
+  totalAmount: number;
+  discountAmount: number;
+  finalAmount: number;
+  status: string;
+  shippingAddress: string;
+  items: OrderItemDetail[];
+}
+
+export interface OrderItemDetail {
+  productName: string;
+  quantity: number;
+  priceAtOrder: number;
 }

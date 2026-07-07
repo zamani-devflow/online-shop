@@ -1,6 +1,7 @@
 package com.shop.backend.controller;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,9 +14,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.shop.backend.dto.OrderDetailsDto;
 import com.shop.backend.dto.OrderRequest;
 import com.shop.backend.entity.Order;
-import com.shop.backend.repository.OrderRepository;   // <-- wichtig: Repository importieren
+import com.shop.backend.repository.OrderRepository;
 import com.shop.backend.service.OrderService;
 
 @RestController
@@ -23,9 +25,8 @@ import com.shop.backend.service.OrderService;
 public class OrderController {
 
     private final OrderService orderService;
-    private final OrderRepository orderRepository;   // <-- neu: Repository hinzufügen
+    private final OrderRepository orderRepository;
 
-    // Konstruktor anpassen (beide Abhängigkeiten injizieren)
     public OrderController(OrderService orderService, OrderRepository orderRepository) {
         this.orderService = orderService;
         this.orderRepository = orderRepository;
@@ -44,7 +45,6 @@ public class OrderController {
         return ResponseEntity.ok(orders);
     }
 
-    // Neue Methode – füge sie hier ein (am Ende der Klasse)
     @PostMapping("/{orderId}/simulate-payment")
     public ResponseEntity<Order> simulatePayment(@PathVariable Long orderId) {
         Order order = orderRepository.findById(orderId)
@@ -52,5 +52,33 @@ public class OrderController {
         order.setStatus("PAID");
         orderRepository.save(order);
         return ResponseEntity.ok(order);
+    }
+
+    @GetMapping("/{orderId}")
+    public ResponseEntity<OrderDetailsDto> getOrderDetails(@PathVariable Long orderId,
+                                                           @AuthenticationPrincipal UserDetails userDetails) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+        // Sicherheitscheck: Bestellung muss dem aktuellen Benutzer gehören
+        if (!order.getUser().getEmail().equals(userDetails.getUsername())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        List<OrderDetailsDto.OrderItemDto> itemDtos = order.getItems().stream()
+                .map(item -> new OrderDetailsDto.OrderItemDto(
+                        item.getProduct().getName(),
+                        item.getQuantity(),
+                        item.getPriceAtOrder()))
+                .collect(Collectors.toList());
+        OrderDetailsDto dto = new OrderDetailsDto(
+                order.getId(),
+                order.getOrderDate(),
+                order.getTotalAmount(),
+                order.getDiscountAmount(),
+                order.getFinalAmount(),
+                order.getStatus(),
+                order.getShippingAddress(),
+                itemDtos
+        );
+        return ResponseEntity.ok(dto);
     }
 }

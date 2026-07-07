@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+/* Eigene Farben */
+:root {
+  --primary: #0d6efd;   /* Bootstrap-Blau, kann geändert werden */
+  --secondary: #6c757d;
+}
+
+/* Eigene Schriftarten (optional) */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Abstände für den Hauptinhalt – Footer bleibt unten */
+.min-vh-50 {
+  min-height: 50vh;
+}

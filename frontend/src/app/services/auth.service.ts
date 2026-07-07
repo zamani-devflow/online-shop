@@ -48,4 +48,15 @@ export class AuthService {
   private hasToken(): boolean {
     return !!this.getToken();
   }
+
+  getUserRole(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.role || null;
+    } catch (e) {
+      return null;
+    }
+  }
 }

@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <h2>Alle Bestellungen (Admin)</h2>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr><th>ID</th><th>Benutzer</th><th>Datum</th><th>Gesamt</th><th>Status</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.id }}</td>
+          <td>{{ order.userEmail || '-' }}</td>
+          <td>{{ order.orderDate | date:'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ order.finalAmount | currency:'EUR' }}</td>
+          <td><span class="badge" [ngClass]="{'bg-success': order.status === 'PAID', 'bg-warning': order.status === 'PENDING'}">{{ order.status }}</span></td>
+          <td><button class="btn btn-sm btn-outline-primary" (click)="showDetails(order)">Details</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

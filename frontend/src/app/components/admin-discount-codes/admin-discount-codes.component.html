@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2>Rabattcodes verwalten</h2>
+  <button class="btn btn-success mb-3" (click)="openCreateForm()">Neuen Rabattcode erstellen</button>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr><th>ID</th><th>Code</th><th>Prozent</th><th>Gültig von</th><th>Gültig bis</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let code of discountCodes">
+          <td>{{ code.id }}</td>
+          <td>{{ code.code }}</td>
+          <td>{{ code.percentage }}%</td>
+          <td>{{ code.validFrom ? (code.validFrom | date:'dd.MM.yyyy') : '-' }}</td>
+          <td>{{ code.validUntil ? (code.validUntil | date:'dd.MM.yyyy') : '-' }}</td>
+          <td><button class="btn btn-sm btn-danger" (click)="deleteCode(code.id)">Löschen</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal Formular -->
+  <div class="modal" tabindex="-1" [ngClass]="{'d-block': showForm}" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Neuen Rabattcode erstellen</h5>
+          <button type="button" class="btn-close" (click)="closeForm()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>Code</label>
+            <input type="text" class="form-control" [(ngModel)]="formData.code">
+          </div>
+          <div class="mb-3">
+            <label>Prozent (z.B. 10 für 10%)</label>
+            <input type="number" class="form-control" [(ngModel)]="formData.percentage">
+          </div>
+          <div class="mb-3">
+            <label>Gültig von (optional)</label>
+            <input type="date" class="form-control" [(ngModel)]="formData.validFrom">
+          </div>
+          <div class="mb-3">
+            <label>Gültig bis (optional)</label>
+            <input type="date" class="form-control" [(ngModel)]="formData.validUntil">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">Abbrechen</button>
+          <button type="button" class="btn btn-primary" (click)="saveCode()">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

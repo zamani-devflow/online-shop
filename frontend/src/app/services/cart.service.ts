@@ -27,13 +27,16 @@ export class CartService {
     return this.items.getValue().reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   }
 
-  // Neu: Gibt den aktuellen Warenkorb-Inhalt zurück
   getItems(): CartItem[] {
     return this.items.getValue();
   }
 
-  // Neu: Leert den Warenkorb
   clearCart(): void {
     this.items.next([]);
+  }
+
+  // Neue Methode: Aktualisiert den gesamten Warenkorb (z.B. nach Mengenänderung)
+  updateItems(items: CartItem[]): void {
+    this.items.next(items);
   }
 }
